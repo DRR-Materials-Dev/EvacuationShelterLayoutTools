@@ -24,6 +24,8 @@ import type {
   PlacedZone,
   PolygonZone,
   ResidentType,
+  ScaleInfo,
+  ScaleSetting,
   TextBlock,
   ZoneList,
 } from './types.ts';
@@ -113,8 +115,13 @@ export type LayoutDoc = {
   /** ゾーン（多角形）を追加し、その ID を返す。3 点未満なら何もせず null。 */
   addPolygon: (floorId: string, points: Pt[]) => string | null;
   /* ---- 階層 ---- */
-  setBackground: (floorId: string, bg: Floor['background'] | null) => void;
-  setScaleRatio: (floorId: string, r: number) => void;
+  /**
+   * 背景を置き換える。scale を渡すと縮尺も同じ操作で変える（元に戻すも 1 回）。
+   * 図面を読み込んで scale を渡さないときは、縮尺を「確認前」にする（以前の縮尺は新しい図面に合わない）。
+   */
+  setBackground: (floorId: string, bg: Floor['background'] | null, scale?: ScaleSetting) => void;
+  /** 縮尺を変える。note は合わせ方（表示用）。 */
+  setScaleRatio: (floorId: string, r: number, note?: string) => void;
   renameFloor: (floorId: string, name: string) => void;
   /** 階層を末尾に追加し、その ID を返す。名前は「(階層数+1)F」。 */
   addFloor: () => string;
@@ -165,6 +172,7 @@ const floorToYMap = (floor: Floor, order: number): YMapU => {
   m.set('name', floor.name);
   m.set('scaleRatio', floor.scaleRatio);
   m.set('background', floor.background ?? null);
+  m.set('scaleInfo', floor.scaleInfo ?? null);
   m.set('order', order);
   const arr = new Y.Array<YMapU>();
   arr.push(floor.placed.map(itemToYMap));
@@ -175,6 +183,7 @@ const floorToYMap = (floor: Floor, order: number): YMapU => {
 const floorFromYMap = (m: YMapU): Floor => {
   const placedArr = m.get('placed') as Y.Array<YMapU> | undefined;
   const bg = m.get('background') as Floor['background'] | null | undefined;
+  const scaleInfo = m.get('scaleInfo') as ScaleInfo | null | undefined;
   const floor: Floor = {
     id: m.get('id') as string,
     name: m.get('name') as string,
@@ -182,6 +191,7 @@ const floorFromYMap = (m: YMapU): Floor => {
     placed: placedArr ? placedArr.toArray().map((p) => p.toJSON() as PlacedItem) : [],
   };
   if (bg) floor.background = bg;
+  if (scaleInfo) floor.scaleInfo = scaleInfo;
   return floor;
 };
 
@@ -413,17 +423,32 @@ export const createLayoutDoc = (doc: Y.Doc = new Y.Doc()): LayoutDoc => {
 
   /* ---- 階層 ---- */
 
-  const setBackground = (floorId: string, bg: Floor['background'] | null): void => {
+  const setBackground = (floorId: string, bg: Floor['background'] | null, scale?: ScaleSetting): void => {
     const f = findFloor(floorId);
     if (!f) return;
-    edit(() => f.set('background', bg ?? null));
+    const withScale = scale !== undefined && scale.ratio > 0 && Number.isFinite(scale.ratio);
+    edit(() => {
+      f.set('background', bg ?? null);
+      if (withScale) {
+        f.set('scaleRatio', scale.ratio);
+        f.set('scaleInfo', { status: scale.certain ? 'set' : 'unconfirmed', note: scale.note } satisfies ScaleInfo);
+      } else if (bg) {
+        f.set('scaleInfo', {
+          status: 'unconfirmed',
+          note: '図面を読み込んだあと、縮尺を合わせていません（以前の縮尺は新しい図面に合わないことがあります）',
+        } satisfies ScaleInfo);
+      }
+    });
   };
 
-  const setScaleRatio = (floorId: string, r: number): void => {
+  const setScaleRatio = (floorId: string, r: number, note = '縮尺を設定済み'): void => {
     if (!(r > 0 && Number.isFinite(r))) return;
     const f = findFloor(floorId);
     if (!f) return;
-    edit(() => f.set('scaleRatio', r));
+    edit(() => {
+      f.set('scaleRatio', r);
+      f.set('scaleInfo', { status: 'set', note } satisfies ScaleInfo);
+    });
   };
 
   const renameFloor = (floorId: string, name: string): void => {

@@ -175,6 +175,11 @@ const parseFloor = (raw: unknown, index: number): Floor => {
   };
   const bg = parseBackground(raw.background);
   if (bg) floor.background = bg;
+  // 縮尺の合わせ方（v2.9.0）。形が違うものは無視する（以前の版の判断に戻る）
+  const si = raw.scaleInfo;
+  if (isObject(si) && (si.status === 'set' || si.status === 'unconfirmed') && typeof si.note === 'string') {
+    floor.scaleInfo = { status: si.status, note: si.note };
+  }
   return floor;
 };
 

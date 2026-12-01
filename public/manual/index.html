@@ -107,8 +107,8 @@
 <div class="layout">
 <nav class="toc" aria-label="目次">
   <div class="brand">避難所レイアウトツール</div>
-  <div class="ver">使い方マニュアル（Ver. 2.8.0）</div>
-  <a class="pdf" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.8.0.pdf">PDF 版をダウンロード</a>
+  <div class="ver">使い方マニュアル（Ver. 2.9.0）</div>
+  <a class="pdf" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.9.0.pdf">PDF 版をダウンロード</a>
   <ol>
     <li><a href="#about">このマニュアルについて</a></li>
     <li><a href="#intro">はじめに</a></li>
@@ -150,7 +150,7 @@
 <section class="cover" id="about">
   <h1>避難所レイアウトツール<br>使い方マニュアル</h1>
   <p class="lead">施設の図面の上に居住スペースや受付などの区画を並べ、避難所のレイアウトを検討するためのツールです。</p>
-  <p class="meta">対象バージョン：Ver. 2.8.0 ／ 2026 年 11 月</p>
+  <p class="meta">対象バージョン：Ver. 2.9.0 ／ 2026 年 12 月</p>
   <div class="credit"><img src="img/si-logo.png" alt="スマートインプリメント"><span>スマートインプリメント<br>Copyright © 2026 Smart Implement Naoyuki Shiba</span></div>
   <figure class="screen-only"><img src="img/map-overview.jpg" alt="架空の体育館の図面に区画とゾーンを配置した例"><figcaption>図 0　レイアウトの例（架空の体育館）</figcaption></figure>
   <div class="print-only">
@@ -179,7 +179,7 @@
   <h2>1. はじめに</h2>
   <h3>このツールでできること</h3>
   <ul>
-    <li>施設の図面（画像または PDF）を読み込み、実際の寸法で区画を並べる</li>
+    <li>施設の図面（画像・PDF・JWW・DXF）を読み込み、実際の寸法で区画を並べる</li>
     <li>区画ごとに、居住者の人数（健常者・要配慮者など）を入れて集計する</li>
     <li>「居住エリア」などの範囲（ゾーン）を描き、ゾーンごとの人数を数える</li>
     <li>複数の階層（1F・2F など）を 1 つのレイアウトにまとめる</li>
@@ -240,7 +240,7 @@
   <figure class="medium"><img src="img/toolbar-2.jpg" alt="ツールバーの右側"><figcaption>図 3-2　ツールバー（右側：読み込み・保存・設定）</figcaption></figure>
   <table>
     <tr><th style="width:180px">ボタン</th><th>内容</th></tr>
-    <tr><td><span class="btn">施設画像</span></td><td>表示中の階層に、図面の画像（PNG・JPEG など）または PDF を読み込みます</td></tr>
+    <tr><td><span class="btn">施設画像</span></td><td>表示中の階層に、図面の画像（PNG・JPEG など）・PDF・CAD 図面（JWW・DXF）を読み込みます</td></tr>
     <tr><td><span class="btn">縮尺設定</span></td><td>図面上の 2 点と実際の距離から、図面の縮尺を合わせます</td></tr>
     <tr><td>虫めがね（＋・−）</td><td>図面を拡大・縮小します</td></tr>
     <tr><td><span class="btn">テキスト</span></td><td>図面に文字を置きます</td></tr>
@@ -269,7 +269,7 @@
   <h3 id="floorplan">3.3 図面を読み込む</h3>
   <ol class="steps">
     <li>図面を入れたい階層のタブ（1F など）を選びます。</li>
-    <li><span class="btn">施設画像</span> を押し、図面のファイルを選びます。画像（PNG・JPEG など）と PDF に対応しています。</li>
+    <li><span class="btn">施設画像</span> を押し、図面のファイルを選びます。画像（PNG・JPEG など）、PDF、CAD 図面（Jw_cad の JWW、DXF）に対応しています。</li>
     <li>画像の場合は、そのまま図面として読み込まれます。</li>
   </ol>
   <h4>PDF の図面を読み込む</h4>
@@ -282,6 +282,17 @@
     <li><b>トリミング</b>：プレビューの上をドラッグすると、その範囲だけを読み込みます。</li>
   </ul>
   <p>スキャナで取り込んだ PDF（複合機の白黒スキャンなど）も読み込めます。</p>
+  <h4>CAD 図面（JWW・DXF）を読み込む</h4>
+  <p>Jw_cad の図面（.jww）や DXF（.dxf）を選ぶと、CAD 図面の取り込み画面が開きます。図面はパソコンの中だけで処理し、外へ送りません。表示するレイヤと縮尺を確かめてから <span class="btn">この階層の図面として読み込む</span> を押してください。<b>JWW は図面の縮尺から縮尺も合わせるので、「縮尺を合わせる」（3.4）の操作は要りません。DXF は入れた縮尺で合わせますが、寸法線を測って確かめてください。</b></p>
+  <ul>
+    <li><b>表示するレイヤ</b>：チェックを外したレイヤは描きません。JWW はレイヤグループごとにまとめて切り替えられます。図面枠や凡例を外すと、平面図が大きく読み込まれます。</li>
+    <li><b>縮尺（1/N）</b>：JWW は、配置する平面図のレイヤグループの縮尺が最初から入っています。グループごとに縮尺が違う図面では、<b>縮尺の基準</b> で平面図のグループを選びます。DXF は縮尺の情報を持たないので、元の図面の縮尺（1/100 なら 100）と単位を入れます。Jw_cad や Jww.Pro から書き出した DXF は、用紙上の寸法になっていることが多いので、元の JWW と同じ縮尺を入れてください。</li>
+    <li><b>白黒・カラー</b>：線の色を黒にするか、図面の色で描くかを選びます（既定は白黒）。</li>
+    <li><b>この階層の縮尺を図面に合わせる</b>：外すと、図面だけを読み込み、縮尺は変えません。</li>
+    <li><b>解像度・回転・トリミング</b>：PDF と同じです。画面の下に、読み込んだあとの縮尺（1m が何ピクセルか）と、画像の範囲の実際の大きさが出ます。</li>
+  </ul>
+  <div class="tip"><b>ヒント</b>読み込んだ図面の寸法が合っているかは、図面の寸法線の長さを <span class="btn">縮尺設定</span> で測って確かめられます。合わないときは、取り込み画面の縮尺（1/N）を見直してください。</div>
+  <p>図面に貼り付けた画像（写真など）は表示されません。文字の書体は Jw_cad と少し違うことがあります。DWG には対応していません（CAD で DXF に書き出してから読み込んでください）。</p>
 
   <h3 id="scale">3.4 縮尺を合わせる</h3>
   <p>区画を実際の大きさで置くために、図面の縮尺を合わせます。図面の中で、長さの分かっている 2 点（寸法線の両端や、柱と柱など）を使います。</p>
@@ -295,6 +306,7 @@
     <figure><img src="img/scale-modal.jpg" alt="縮尺の設定画面"><figcaption>図 6　実際の距離を入れる</figcaption></figure>
   </div>
   <div class="tip"><b>ヒント</b>2 点の間が長いほど、縮尺は正確になります。図面の端から端までの寸法を使うのがおすすめです。</div>
+  <p><b>縮尺を合わせ済みかどうか</b>は、ボタンと画面の下で分かります。合わせ済みの階層ではボタンが <span class="btn">縮尺再設定</span> になって緑のチェックが付き、画面の下に「縮尺設定済み」と出ます。まだの階層ではボタンが <span class="btn">縮尺設定</span> のままでオレンジの印が付き、「縮尺未設定」と出ます。「設定済み」になるのは、縮尺が確実に分かっているとき（2 点で測って合わせたとき、JWW の図面の縮尺から自動で合わせたとき、縮尺を合わせ済みのレイアウトを読み込んだとき）だけです。DXF は縮尺の情報を持たないので、取り込み画面で縮尺を入れても「要確認」になります。寸法線を測って確かめてください（測って合わせると「設定済み」になります）。画像や PDF の図面を読み込み直したときも、以前の縮尺が新しい図面に合わないことがあるので「要確認」になります。印にマウスを重ねると、縮尺の合わせ方が出ます。</p>
 
   <h3 id="blocks">3.5 区画を配置する</h3>
   <div class="row">
@@ -651,13 +663,13 @@
   <h2>10. PDF 版・最新版の入手先</h2>
   <p>このマニュアルの PDF 版（印刷用）は、次の場所にあります。</p>
   <div class="downloads">
-    <a class="card" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.8.0.pdf"><b>このツールに入っている PDF 版</b><span>マニュアルと同じ場所の manual.pdf（インターネットにつながっていなくても開けます）</span></a>
+    <a class="card" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.9.0.pdf"><b>このツールに入っている PDF 版</b><span>マニュアルと同じ場所の manual.pdf（インターネットにつながっていなくても開けます）</span></a>
     <a class="card" href="https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest/download/EvacuationShelterLayoutTools-manual.pdf"><b>最新の PDF 版（GitHub のリリース）</b><span>https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest/download/EvacuationShelterLayoutTools-manual.pdf</span></a>
     <a class="card" href="https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest"><b>インストーラ・リリースノート</b><span>https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest</span></a>
     <a class="card" href="https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/manual/"><b>HTML 版（インターネット上）</b><span>https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/manual/</span></a>
   </div>
   <p>ブラウザ版のツールは <a href="https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/">https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/</a> で使えます。</p>
-  <div class="credit"><img src="img/si-logo.png" alt="スマートインプリメント"><span>避難所レイアウトツール 使い方マニュアル　Ver. 2.8.0<br>スマートインプリメント　Copyright © 2026 Smart Implement Naoyuki Shiba</span></div>
+  <div class="credit"><img src="img/si-logo.png" alt="スマートインプリメント"><span>避難所レイアウトツール 使い方マニュアル　Ver. 2.9.0<br>スマートインプリメント　Copyright © 2026 Smart Implement Naoyuki Shiba</span></div>
 </section>
 
 </main>

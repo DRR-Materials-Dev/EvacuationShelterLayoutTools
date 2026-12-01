@@ -132,6 +132,21 @@ export type ZoneList = {
 };
 
 /**
+ * 階層の縮尺がどう決まったか（v2.9.0）。
+ * - set: 縮尺を合わせ済み（2 点の計測、CAD 図面の寸法など）。note はその方法。
+ * - unconfirmed: 図面を読み込んだあと、縮尺を合わせていない（以前の縮尺は新しい図面に合わない）。
+ * 無い（undefined）ときは v2.8 以前のデータで、縮尺が初期値かどうかで判断する（scaleStatus.ts）。
+ */
+export type ScaleInfo = { status: 'set' | 'unconfirmed'; note: string };
+
+/**
+ * 縮尺を合わせるときに渡す値（v2.9.0）。ratio は px/m、note は合わせ方。
+ * certain: 縮尺が確実に分かっているか（JWW のレイヤグループの縮尺など）。false なら「要確認」にする
+ * （DXF は縮尺の情報を持たないので、入力した縮尺は確かめてもらう）。
+ */
+export type ScaleSetting = { ratio: number; note: string; certain: boolean };
+
+/**
  * 施設の階層（フロア）。設計書 §8.1.5。
  * 各階層が独立した背景画像・縮尺・配置物を持つ。
  */
@@ -139,6 +154,8 @@ export type Floor = {
   id: string;
   name: string; // 例: "1F"
   scaleRatio: number; // px per meter（階層ごと）
+  /** 縮尺がどう決まったか（v2.9.0）。 */
+  scaleInfo?: ScaleInfo;
   background?: {
     dataUrl: string;
     width: number; // 画像の元ピクセル幅
