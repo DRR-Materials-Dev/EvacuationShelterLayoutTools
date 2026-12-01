@@ -22,7 +22,7 @@ try {
   const broken = await page.evaluate(`[...document.images].filter((i) => !(i.naturalWidth > 0)).map((i) => i.getAttribute('src'))`);
   if (broken.length) console.warn('読み込めない画像:', broken.join(', '));
   await sleep(500);
-  const footer = `<div style="width:100%;font-size:8px;color:#777;padding:0 13mm;display:flex;justify-content:space-between;font-family:'Yu Gothic UI','Meiryo',sans-serif"><span>避難所レイアウトツール 使い方マニュアル Ver. 2.8.0</span><span>Copyright © 2026 Smart Implement Naoyuki Shiba</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+  const footer = `<div style="width:100%;font-size:8px;color:#777;padding:0 13mm;display:flex;justify-content:space-between;font-family:'Yu Gothic UI','Meiryo',sans-serif"><span>避難所レイアウトツール 使い方マニュアル Ver. 2.9.0</span><span>Copyright © 2026 Smart Implement Naoyuki Shiba</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
   const r = await page.send('Page.printToPDF', {
     printBackground: true,
     preferCSSPageSize: true,
