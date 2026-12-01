@@ -21,8 +21,10 @@ import type {
   LayoutFile,
   PlacedItem,
   ResidentType,
+  ScaleSetting,
   ZoneList,
 } from '../../shared/types.ts';
+import { scaleStatusOf, type ScaleStatus } from '../../shared/scaleStatus.ts';
 import {
   clearStoredBackground,
   getStoredLayoutState,
@@ -69,6 +71,8 @@ export type LayoutState = {
   /* ---- 以下はアクティブ階層の値（互換のため展開） ---- */
   background: StoredBackground | null;
   scaleRatio: number; // px / m
+  /** 縮尺を合わせ済みか（v2.9.0）。 */
+  scaleStatus: ScaleStatus;
   placed: PlacedItem[];
   /* ---- レイアウト全体の値 ---- */
   zoneList: ZoneList;
@@ -96,8 +100,10 @@ export type LayoutState = {
 };
 
 export type LayoutActions = {
-  setBackground: (bg: StoredBackground | null) => void;
-  setScaleRatio: (r: number) => void;
+  /** 背景を置き換える。scale を渡すと縮尺も同じ操作で変える。 */
+  setBackground: (bg: StoredBackground | null, scale?: ScaleSetting) => void;
+  /** 縮尺を変える。note は合わせ方（表示用）。 */
+  setScaleRatio: (r: number, note?: string) => void;
   setViewScale: (s: number) => void;
   setStagePos: (p: Point) => void;
   /** 単体選択にする（null で選択解除）。 */
@@ -189,6 +195,7 @@ export const useLayoutState = (): LayoutState & LayoutActions & LayoutDocumentIn
   const activeFloor: Floor | undefined = floors.find((f) => f.id === activeFloorIdState) ?? floors[0];
   const activeFloorId = activeFloor?.id ?? activeFloorIdState;
   const scaleRatio = activeFloor?.scaleRatio ?? INITIAL_SCALE_RATIO;
+  const scaleStatus = scaleStatusOf(activeFloor);
   const background = activeFloor?.background ?? null;
   const placed = activeFloor?.placed ?? NO_PLACED;
 
@@ -269,12 +276,12 @@ export const useLayoutState = (): LayoutState & LayoutActions & LayoutDocumentIn
   /* ---------- 個別アクション（アクティブ階層） ---------- */
 
   const setBackground = useCallback(
-    (bg: StoredBackground | null) => live?.setBackground(activeFloorId, bg),
+    (bg: StoredBackground | null, scale?: ScaleSetting) => live?.setBackground(activeFloorId, bg, scale),
     [live, activeFloorId],
   );
 
   const setScaleRatio = useCallback(
-    (r: number) => live?.setScaleRatio(activeFloorId, r),
+    (r: number, note?: string) => live?.setScaleRatio(activeFloorId, r, note),
     [live, activeFloorId],
   );
 
@@ -520,6 +527,7 @@ export const useLayoutState = (): LayoutState & LayoutActions & LayoutDocumentIn
     activeFloorId,
     background,
     scaleRatio,
+    scaleStatus,
     placed,
     zoneList,
     zoneListName,

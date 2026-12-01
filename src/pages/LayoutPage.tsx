@@ -33,7 +33,9 @@ import { useUserSettings } from '../shared/settings.tsx';
 import FloorTabs from '../tools/layout/FloorTabs.tsx';
 import ZoneEditorModal from '../tools/layout/ZoneEditorModal.tsx';
 import PdfImportModal from '../tools/layout/PdfImportModal.tsx';
+import CadImportModal from '../tools/layout/CadImportModal.tsx';
 import { isPdfFile } from '../tools/layout/pdfRender.ts';
+import { isCadFile } from '../tools/layout/cad/jwwImport.ts';
 import UserSettingsModal from '../shared/components/UserSettingsModal.tsx';
 import PresenceSettingsModal from '../collab/PresenceSettingsModal.tsx';
 import { useLayoutState } from '../tools/layout/useLayoutState.ts';
@@ -125,6 +127,8 @@ const LayoutPage = () => {
   const [pendingZoneListFile, setPendingZoneListFile] = useState<File | null>(null);
   /** PDF 図面の取り込み中ファイル（v2.7.0）。 */
   const [pdfFile, setPdfFile] = useState<{ file: File; floorId: string } | null>(null);
+  /** CAD 図面（JWW / DXF）の取り込み中ファイル（v2.9.0）。 */
+  const [cadFile, setCadFile] = useState<{ file: File; floorId: string } | null>(null);
   const [clearAllConfirm, setClearAllConfirm] = useState(false);
   /** ゾーンのドラッグで中の区画を動かさない（Alt キーの代わり）。 */
   const [zoneMoveAlone, setZoneMoveAlone] = useState(false);
@@ -274,6 +278,11 @@ const LayoutPage = () => {
         setPdfFile({ file, floorId: state.activeFloorId });
         return;
       }
+      if (isCadFile(file)) {
+        // JWW / DXF はレイヤ選択・縮尺・回転・トリミングのモーダルを経由して取り込む
+        setCadFile({ file, floorId: state.activeFloorId });
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const dataUrl = typeof reader.result === 'string' ? reader.result : '';
@@ -307,7 +316,7 @@ const LayoutPage = () => {
   const handleScaleSubmit = useCallback(
     (distanceMeters: number) => {
       const ratio = scaleModal.distancePx / distanceMeters;
-      actions.setScaleRatio(ratio);
+      actions.setScaleRatio(ratio, `図面上の 2 点の計測で設定（${distanceMeters} m）`);
       actions.setIsScaleMode(false);
       actions.setScalePoints([]);
       setScaleModal({ opened: false, distancePx: 0 });
@@ -630,6 +639,7 @@ const LayoutPage = () => {
       )}
       <Toolbar
         isScaleMode={state.isScaleMode}
+        scaleStatus={state.scaleStatus}
         isAddingText={state.isAddingText}
         isAddingPolygon={state.isAddingPolygon}
         showZones={state.showZones}
@@ -752,6 +762,7 @@ const LayoutPage = () => {
       </div>
       <StatusBar
         scaleRatio={state.scaleRatio}
+        scaleStatus={state.scaleStatus}
         viewScale={state.viewScale}
         placedCount={state.placed.length}
         floorResidentTotal={floorResidentTotal}
@@ -798,6 +809,29 @@ const LayoutPage = () => {
             setPdfFile(null);
             setFitRequest((n) => n + 1); // 図面全体が見えるズームに合わせる
             setStatusMessage(`PDF「${pdfFile.file.name}」から図面を読み込みました`);
+          }}
+        />
+      )}
+
+      {/* CAD 図面（JWW / DXF）の取り込み（レイヤ選択・縮尺・回転・トリミング） */}
+      {cadFile && (
+        <CadImportModal
+          file={cadFile.file}
+          floorName={state.floors.find((f) => f.id === cadFile.floorId)?.name ?? ''}
+          onCancel={() => setCadFile(null)}
+          onImport={(bg, scale) => {
+            setCadFile(null);
+            // 取り込み中に階層を切り替えていても、開始時の階層以外には読み込まない
+            if (cadFile.floorId !== state.activeFloorId) {
+              setStatusMessage('取り込み中に階層が切り替わったため、読み込みを中止しました');
+              return;
+            }
+            actions.setBackground(bg, scale ?? undefined);
+            setFitRequest((n) => n + 1); // 図面全体が見えるズームに合わせる
+            setStatusMessage(
+              `「${cadFile.file.name}」から図面を読み込みました` +
+                (scale ? `（縮尺: 1m = ${scale.ratio.toFixed(1)} px）` : '。縮尺は「縮尺設定」で合わせてください'),
+            );
           }}
         />
       )}

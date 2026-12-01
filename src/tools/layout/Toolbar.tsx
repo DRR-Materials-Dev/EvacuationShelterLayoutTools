@@ -24,13 +24,18 @@ import {
   IconEyeOff,
   IconStar,
   IconChevronDown,
+  IconCircleCheckFilled,
+  IconAlertCircleFilled,
 } from '@tabler/icons-react';
+import type { ScaleStatus } from '../../shared/scaleStatus.ts';
 
 /** サンプルレイアウト（public/ に置いたファイル）。 */
 export type SampleLayout = { label: string; filename: string };
 
 type Props = {
   isScaleMode: boolean;
+  /** 表示中の階層の縮尺を合わせ済みか（v2.9.0）。 */
+  scaleStatus: ScaleStatus;
   isAddingText: boolean;
   isAddingPolygon: boolean;
   showZones: boolean;
@@ -58,6 +63,7 @@ type Props = {
 
 const Toolbar = ({
   isScaleMode,
+  scaleStatus,
   isAddingText,
   isAddingPolygon,
   showZones,
@@ -95,7 +101,7 @@ const Toolbar = ({
       }}
       wrap="nowrap"
     >
-      <Tooltip label={canLoad ? '施設の図面（画像または PDF）を読み込む' : '参加者は図面の読み込みはできません（ホストのみ）'}>
+      <Tooltip label={canLoad ? '施設の図面（画像・PDF・JWW・DXF）を読み込む' : '参加者は図面の読み込みはできません（ホストのみ）'}>
         <Button
           variant="default"
           leftSection={<IconPhoto size={16} />}
@@ -109,7 +115,7 @@ const Toolbar = ({
       <input
         ref={bgInputRef}
         type="file"
-        accept="image/*,application/pdf,.pdf"
+        accept="image/*,application/pdf,.pdf,.jww,.dxf"
         hidden
         onChange={(e) => {
           const file = e.target.files?.[0];
@@ -118,15 +124,26 @@ const Toolbar = ({
         }}
       />
 
-      <Tooltip label="図面上の 2 点をクリックして実距離を入力">
+      <Tooltip
+        multiline
+        maw={320}
+        label={`縮尺: ${scaleStatus.label}（${scaleStatus.detail}）。押すと、図面上の 2 点をクリックして実距離を入力し、縮尺を${scaleStatus.set ? '合わせ直し' : '合わせ'}ます`}
+      >
         <Button
           variant={isScaleMode ? 'filled' : 'default'}
           color={isScaleMode ? 'blue' : undefined}
           leftSection={<IconRuler size={16} />}
+          rightSection={
+            isScaleMode ? undefined : scaleStatus.set ? (
+              <IconCircleCheckFilled size={16} color="var(--mantine-color-teal-6)" aria-label="縮尺は設定済み" />
+            ) : (
+              <IconAlertCircleFilled size={16} color="var(--mantine-color-orange-6)" aria-label={`縮尺は${scaleStatus.label}`} />
+            )
+          }
           onClick={onToggleScaleMode}
           style={NO_SHRINK}
         >
-          {isScaleMode ? '縮尺設定中…' : '縮尺設定'}
+          {isScaleMode ? '縮尺設定中…' : scaleStatus.set ? '縮尺再設定' : '縮尺設定'}
         </Button>
       </Tooltip>
 

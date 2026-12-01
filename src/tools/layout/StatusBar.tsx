@@ -1,8 +1,11 @@
-import { Group, Text, Tooltip, Stack, ColorSwatch } from '@mantine/core';
+import { Badge, Group, Text, Tooltip, Stack, ColorSwatch } from '@mantine/core';
 import type { ResidentType } from '../../shared/types.ts';
+import type { ScaleStatus } from '../../shared/scaleStatus.ts';
 
 type Props = {
   scaleRatio: number;
+  /** 縮尺を合わせ済みか（v2.9.0）。 */
+  scaleStatus: ScaleStatus;
   viewScale: number;
   placedCount: number;
   floorResidentTotal: number;
@@ -44,6 +47,7 @@ const ResidentBreakdown = ({
 
 const StatusBar = ({
   scaleRatio,
+  scaleStatus,
   viewScale,
   placedCount,
   floorResidentTotal,
@@ -69,9 +73,16 @@ const StatusBar = ({
         {message ?? '準備完了'}
       </Text>
       <Group gap="md" ml="auto">
-        <Text size="xs" c="dimmed">
-          縮尺: {scaleRatio.toFixed(2)} px/m
-        </Text>
+        <Tooltip label={scaleStatus.detail} multiline maw={320}>
+          <Group gap={6} wrap="nowrap">
+            <Badge size="xs" variant="light" color={scaleStatus.set ? 'teal' : 'orange'}>
+              縮尺{scaleStatus.label}
+            </Badge>
+            <Text size="xs" c="dimmed">
+              {scaleRatio.toFixed(2)} px/m
+            </Text>
+          </Group>
+        </Tooltip>
         <Text size="xs" c="dimmed">
           表示倍率: {(viewScale * 100).toFixed(0)}%
         </Text>

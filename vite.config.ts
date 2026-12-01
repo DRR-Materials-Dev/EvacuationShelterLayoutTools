@@ -1,6 +1,8 @@
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+/// <reference types="vitest/config" />
 import { defineConfig, type Plugin } from 'vite';
+import { configDefaults } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 // package.json の version をビルド時に注入する（メニュー画面のバージョン表示用）
@@ -68,5 +70,7 @@ export default defineConfig(({ mode }) => {
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
     },
+    // .cache（ezjww のソースなど、外部ライブラリのビルド用）のテストは対象外
+    test: { exclude: [...configDefaults.exclude, '.cache/**'] },
   };
 });

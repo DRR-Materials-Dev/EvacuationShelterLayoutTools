@@ -157,6 +157,40 @@ describe('文書とスナップショット', () => {
   });
 });
 
+describe('背景と縮尺', () => {
+  it('背景と縮尺を一度に変え、元に戻すも 1 回で両方戻る', () => {
+    const ld = make();
+    ld.seedIfEmpty(initial());
+    const before = ld.getSnapshot().floors[0].scaleRatio;
+    ld.setBackground('f1', { dataUrl: 'data:,', width: 10, height: 10 }, { ratio: 33.3, note: '図面から自動設定', certain: true });
+    expect(ld.getSnapshot().floors[0]).toMatchObject({
+      scaleRatio: 33.3,
+      background: { width: 10 },
+      scaleInfo: { status: 'set', note: '図面から自動設定' },
+    });
+    ld.undo();
+    expect(ld.getSnapshot().floors[0].scaleRatio).toBe(before);
+    expect(ld.getSnapshot().floors[0]).not.toHaveProperty('background');
+    expect(ld.getSnapshot().floors[0]).not.toHaveProperty('scaleInfo');
+  });
+
+  it('縮尺を渡さずに図面を読み込むと確認前になり、縮尺を合わせると設定済みになる', () => {
+    const ld = make();
+    ld.seedIfEmpty(initial());
+    ld.setBackground('f1', { dataUrl: 'data:,', width: 10, height: 10 });
+    expect(ld.getSnapshot().floors[0].scaleInfo?.status).toBe('unconfirmed');
+    ld.setScaleRatio('f1', 40, '2 点の計測で設定');
+    expect(ld.getSnapshot().floors[0].scaleInfo).toEqual({ status: 'set', note: '2 点の計測で設定' });
+  });
+
+  it('確実でない縮尺（DXF に入力した縮尺など）は当てるが要確認にする', () => {
+    const ld = make();
+    ld.seedIfEmpty(initial());
+    ld.setBackground('f1', { dataUrl: 'data:,', width: 10, height: 10 }, { ratio: 26.1, note: 'DXF', certain: false });
+    expect(ld.getSnapshot().floors[0]).toMatchObject({ scaleRatio: 26.1, scaleInfo: { status: 'unconfirmed' } });
+  });
+});
+
 describe('元に戻す・やり直し', () => {
   it('配置を取り消し、やり直せる', () => {
     const ld = make();
