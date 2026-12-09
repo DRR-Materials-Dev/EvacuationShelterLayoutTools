@@ -53,7 +53,9 @@ import {
   getZoneNameAlignV,
   getZoneNameColor,
   getZoneResidentTotal,
+  getResizeMode,
 } from '../../shared/types.ts';
+import type { ResizeMode } from '../../shared/types.ts';
 import {
   getZoneCornersMeters,
   isZoneFullyInPolygon,
@@ -1242,6 +1244,26 @@ type ZoneItemProps = {
   settings: ReturnType<typeof useUserSettings>['settings'];
 };
 
+/**
+ * 区画のリサイズの設定ごとに出すつまみ（v2.10.0）。縦のみは上下の辺の中央、幅のみは左右の辺の中央だけ。
+ * 区画は回転しても区画自身の縦・幅で決まる（90° 回したら、縦のみのつまみは画面上で左右に出る）。
+ */
+const RESIZE_ANCHORS: Record<ResizeMode, string[]> = {
+  none: [],
+  height: ['top-center', 'bottom-center'],
+  width: ['middle-left', 'middle-right'],
+  both: [
+    'top-left',
+    'top-center',
+    'top-right',
+    'middle-right',
+    'middle-left',
+    'bottom-left',
+    'bottom-center',
+    'bottom-right',
+  ],
+};
+
 const ZoneItem = ({
   item,
   type,
@@ -1284,7 +1306,8 @@ const ZoneItem = ({
   const color = type?.color ?? '#cccccc';
   const displayText = type ? getZoneDisplayText(type) : '(不明な区画)';
   const nameColor = type ? getZoneNameColor(type) : '#000000';
-  const resizable = type?.resizable ?? false;
+  const resizeMode = getResizeMode(type);
+  const resizable = resizeMode !== 'none';
   const residentTotal = getZoneResidentTotal(item);
   const border = type ? getZoneBorder(type) : { show: true, color: '#222222', widthPx: 1 };
   // 選択中は青枠で上書き、未選択時は区画の枠線設定に従う
@@ -1347,11 +1370,16 @@ const ZoneItem = ({
           const newWidthMeters = (widthPx * sx) / scaleRatio;
           const newHeightMeters = (heightPx * sy) / scaleRatio;
           const snappedPos = snapPoint({ x: newXMeters, y: newYMeters }, settings);
+          // 辺の中央のつまみで片方だけ変えたときは、変えていない辺の寸法をそのまま残す。
+          // スナップし直すと、通路など格子に乗らない幅（例: 0.75 m）が勝手に変わってしまう。
+          // 位置も同じく、動いていない座標はスナップし直さない（下辺のつまみで区画が横にずれないように）。
+          const unchanged = (s: number) => Math.abs(s - 1) < 1e-6;
+          const samePos = (a: number, b: number) => Math.abs(a - b) < 1e-6;
           onChange({
-            x: snappedPos.x,
-            y: snappedPos.y,
-            width: Math.max(0.1, snapValue(newWidthMeters, settings)),
-            height: Math.max(0.1, snapValue(newHeightMeters, settings)),
+            x: samePos(newXMeters, item.x) ? item.x : snappedPos.x,
+            y: samePos(newYMeters, item.y) ? item.y : snappedPos.y,
+            width: unchanged(sx) || resizeMode === 'height' ? widthMeters : Math.max(0.1, snapValue(newWidthMeters, settings)),
+            height: unchanged(sy) || resizeMode === 'width' ? heightMeters : Math.max(0.1, snapValue(newHeightMeters, settings)),
             rotation: node.rotation(),
           });
         }}
@@ -1408,6 +1436,7 @@ const ZoneItem = ({
         <Transformer
           ref={trRef}
           resizeEnabled={resizable}
+          enabledAnchors={RESIZE_ANCHORS[resizeMode]}
           rotateEnabled
           rotationSnaps={rotationSnap.snaps}
           rotationSnapTolerance={rotationSnap.tolerance}

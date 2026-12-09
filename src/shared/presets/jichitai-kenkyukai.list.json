@@ -87,6 +87,7 @@
       "height": 1.0,
       "color": "#cfd8dc",
       "resizable": true,
+      "resizeAxis": "width",
       "image": {
         "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAADIAQMAAABBKVkMAAAABlBMVEX///8hQKajgbZxAAABl0lEQVR42u3cwY2CUBSFYRwXzo4GJsFKpBVLsAPtwJamFEtwycKowYmbWdwTc3M5JPx3ZYIvn1c58HgQm4aiqOXUw1cndHSHfrOlrUNHR59aX5uONZc56KYvfo+Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6OPjt9Gw//jjd/JfVDPPwn3rxJ6kM8fBdvbk8pfSVulh3jzd1vrvd7PLyPm2svOT3X3Oaa03PNrYecnmtO7TZKTzZ3z+nJ5o45Pdmc2G2UXht4eZYpDbzUSwMv9dLAS7008FIvDbzUSwMv9dLAS7008HpWWRl4rVcGXuuVgdd6ZeC1Xhl4rVcG/p/ej08/jR+3fT/x+fcI1tj/68Xw6Zv6c/Cmcr1rnfonvXt/99nt8968e4913uO89RznPb975zbeeZ13Tuudz3uvZbzXcdZrWO/1u3ftwrtu412z8q7Xedcqveu01jVq8/q89d6E+b7MNh5efE+qttDR0dHR0dHR0dHR0dHR0dHR0dHR0dHRbfqC/0mscRU6OvrUOv9Pi740naKo6eoJo8Y9VGselscAAAAASUVORK5CYII=",
         "fitMode": "fill",
@@ -100,6 +101,7 @@
       "height": 1.5,
       "color": "#b0bec5",
       "resizable": true,
+      "resizeAxis": "width",
       "image": {
         "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAEsAQMAAABqiwssAAAABlBMVEX///8hQKajgbZxAAACSUlEQVR42u3dsU0DURCE4TsucAgFIJkyiHArlEABSL7SXMqVQOjAspEFJCS70jAeLP8bIz4dfvvuvZXGDANFUbdTp1zN6OgJ/RDrtjU6Ovql9Sm01yz/QQ/94V/R0dHR0dHR0dHR0dHR0dHRJf1O+/VPmr7S9DdNv58lfa/p652Cjwfx2Rfp2Y/i5/4h6VtNn/aSvpklfdRmuMWyKXebo6QXy6bUt5JeLJtS30gNXyybUrc2fKlbG77UrQ1f6taGL3Vrw9enC2fD17qz4Wvd2fC17mz4Wnc2fK07G77WnQ1f66P27Otrfvbs555d89l+z+512X0++o7Lvt+zZ5vsuS57ps2e57N3mew9LnqHzd7fs7OL7NwmO7MKz+ukdldnldk5bXZG7S10dHR0dHR0dHR0dHR0dHR0dHR0dPRf+uaczD6P9O9/vo3iKx6+DN/firH/0x9CZ9Who6Ojo6Ojo6Ojo6Ojo6Ojo6Ojoxf6qBkPmj7Nkv6s6audpL9rui1A0NJtAYKWbssLtXRbXqil2/JCHd2XF+rovrxQR/flhTq6Ly/U0X15oY7uiwd2dF88sKP74oEN3RgPbOjGeGBDN8YDG7oxHtjQjfHAhm5MAzd0Yxq4ob9I+rRo+qOkj7trfvbs555d89l+z+512X0++47Lvt+zZ5vwuS57ps2e57N3mew9LnuHzd7fs7OL8NwmO7PKzuuys8rsnDY7o87O522Fjo6Ojo6Ojo6Ojo6Ojo5+NfoN/wf2IVXo6OiX1k+5QkeP6BRFXa4+AVcXHelyMTjUAAAAAElFTkSuQmCC",
         "fitMode": "fill",

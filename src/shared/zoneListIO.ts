@@ -47,6 +47,13 @@ const parseZone = (raw: unknown, index: number): ZoneType => {
 
   const zone: ZoneType = { id, name, width, height, color, resizable };
 
+  if (raw.resizeAxis !== undefined) {
+    if (raw.resizeAxis !== 'both' && raw.resizeAxis !== 'width' && raw.resizeAxis !== 'height') {
+      throw new ZoneListParseError(`zones[${index}].resizeAxis が不正です`);
+    }
+    zone.resizeAxis = raw.resizeAxis;
+  }
+
   if (raw.showName !== undefined) {
     if (typeof raw.showName !== 'boolean') {
       throw new ZoneListParseError(`zones[${index}].showName が不正です`);

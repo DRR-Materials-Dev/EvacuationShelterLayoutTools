@@ -11,7 +11,8 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import type { ZoneType } from '../../shared/types.ts';
+import type { ResizeMode, ZoneType } from '../../shared/types.ts';
+import { getResizeMode, resizeModeToAttrs } from '../../shared/types.ts';
 import { useUserSettings } from '../../shared/settings.tsx';
 import { snapValue } from '../../shared/snap.ts';
 import ImageControls from './ImageControls.tsx';
@@ -89,11 +90,24 @@ const ZoneDetail = ({ zone, onChange }: Props) => {
           ]}
         />
 
-        <Switch
-          label="ユーザーがリサイズ可能にする"
-          checked={zone.resizable}
-          onChange={(e) => onChange({ resizable: e.currentTarget.checked })}
-        />
+        <Stack gap={4}>
+          <Text size="sm" fw={500}>
+            配置したあとのリサイズ
+          </Text>
+          <SegmentedControl
+            value={getResizeMode(zone)}
+            onChange={(v) => onChange(resizeModeToAttrs(v as ResizeMode))}
+            data={[
+              { value: 'none', label: '不可' },
+              { value: 'height', label: '縦のみ' },
+              { value: 'width', label: '幅のみ' },
+              { value: 'both', label: '両方' },
+            ]}
+          />
+          <Text size="xs" c="dimmed">
+            縦のみ・幅のみにすると、通路のように幅（または縦）を決めた区画で、もう一方だけを変えられます
+          </Text>
+        </Stack>
 
         <Stack gap={6}>
           <Checkbox

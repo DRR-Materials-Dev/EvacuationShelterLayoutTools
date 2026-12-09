@@ -107,8 +107,8 @@
 <div class="layout">
 <nav class="toc" aria-label="目次">
   <div class="brand">避難所レイアウトツール</div>
-  <div class="ver">使い方マニュアル（Ver. 2.9.0）</div>
-  <a class="pdf" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.9.0.pdf">PDF 版をダウンロード</a>
+  <div class="ver">使い方マニュアル（Ver. 2.10.0）</div>
+  <a class="pdf" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.10.0.pdf">PDF 版をダウンロード</a>
   <ol>
     <li><a href="#about">このマニュアルについて</a></li>
     <li><a href="#intro">はじめに</a></li>
@@ -150,7 +150,7 @@
 <section class="cover" id="about">
   <h1>避難所レイアウトツール<br>使い方マニュアル</h1>
   <p class="lead">施設の図面の上に居住スペースや受付などの区画を並べ、避難所のレイアウトを検討するためのツールです。</p>
-  <p class="meta">対象バージョン：Ver. 2.9.0 ／ 2026 年 12 月</p>
+  <p class="meta">対象バージョン：Ver. 2.10.0 ／ 2026 年 12 月</p>
   <div class="credit"><img src="img/si-logo.png" alt="スマートインプリメント"><span>スマートインプリメント<br>Copyright © 2026 Smart Implement Naoyuki Shiba</span></div>
   <figure class="screen-only"><img src="img/map-overview.jpg" alt="架空の体育館の図面に区画とゾーンを配置した例"><figcaption>図 0　レイアウトの例（架空の体育館）</figcaption></figure>
   <div class="print-only">
@@ -321,11 +321,11 @@
     </div>
   </div>
   <h4>移動・回転・大きさの変更</h4>
-  <figure class="medium"><img src="img/block-selected.jpg" alt="区画を選んだところ"><figcaption>図 8　区画を選んだところ（区画の上に回転用のつまみが出る。大きさを変えてよい区画では四隅にもつまみが出る）</figcaption></figure>
+  <figure class="medium"><img src="img/block-selected.jpg" alt="区画を選んだところ"><figcaption>図 8　区画を選んだところ（区画の上に回転用のつまみが出る。大きさを変えてよい区画では四隅と辺の中央にもつまみが出る）</figcaption></figure>
   <ul>
     <li><b>移動</b>：区画をドラッグします。</li>
     <li><b>回転</b>：区画をクリックして選び、上に出る小さな四角のつまみを回します。15° ごとに止まります（<a href="#settings">設定</a>で変えられます）。</li>
-    <li><b>大きさの変更</b>：四隅のつまみをドラッグします（大きさを変えてよい区画だけ）。</li>
+    <li><b>大きさの変更</b>：四隅や辺の中央のつまみをドラッグします（大きさを変えてよい区画だけ）。辺の中央のつまみでは、縦か幅の片方だけが変わります。区画エディタで「縦のみ」「幅のみ」にした区画（例：通路）は、その向きのつまみだけが出ます。</li>
   </ul>
   <div class="note"><b>吸着（スナップ）</b>区画の位置と大きさは、10cm 刻みの格子に吸い付きます。<kbd>Ctrl</kbd> を押しながら動かすと、一時的に吸着の入・切が逆になります。刻みは <a href="#settings">設定</a> で変えられます。</div>
 
@@ -528,7 +528,7 @@
   <figure><img src="img/editor-detail.jpg" alt="区画の設定"><figcaption>図 33　区画を選んだところ</figcaption></figure>
   <h3>区画ごとに設定できること</h3>
   <ul>
-    <li><b>名前・大きさ</b>（m）・<b>色</b>・<b>大きさを変えてよいか</b></li>
+    <li><b>名前・大きさ</b>（m）・<b>色</b>・<b>配置したあとのリサイズ</b>（不可・縦のみ・幅のみ・両方）</li>
     <li><b>区画表示名</b>：図面に出す名前（区画名と別にもできます）・文字の色と大きさ・位置</li>
     <li><b>枠線</b>：表示の有無・色・太さ（白っぽい区画の輪郭を見やすくするため）</li>
     <li><b>画像</b>：区画に重ねる画像（おすすめ：512×512 ピクセル・200KB 以下）と、その表示のしかた（区画に合わせる／縦横比を保つ／縮尺を指定）・回転</li>
@@ -663,13 +663,13 @@
   <h2>10. PDF 版・最新版の入手先</h2>
   <p>このマニュアルの PDF 版（印刷用）は、次の場所にあります。</p>
   <div class="downloads">
-    <a class="card" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.9.0.pdf"><b>このツールに入っている PDF 版</b><span>マニュアルと同じ場所の manual.pdf（インターネットにつながっていなくても開けます）</span></a>
+    <a class="card" href="manual.pdf" download="避難所レイアウトツール_使い方マニュアル_v2.10.0.pdf"><b>このツールに入っている PDF 版</b><span>マニュアルと同じ場所の manual.pdf（インターネットにつながっていなくても開けます）</span></a>
     <a class="card" href="https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest/download/EvacuationShelterLayoutTools-manual.pdf"><b>最新の PDF 版（GitHub のリリース）</b><span>https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest/download/EvacuationShelterLayoutTools-manual.pdf</span></a>
     <a class="card" href="https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest"><b>インストーラ・リリースノート</b><span>https://github.com/DRR-Materials-Dev/EvacuationShelterLayoutTools/releases/latest</span></a>
     <a class="card" href="https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/manual/"><b>HTML 版（インターネット上）</b><span>https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/manual/</span></a>
   </div>
   <p>ブラウザ版のツールは <a href="https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/">https://drr-materials-dev.github.io/EvacuationShelterLayoutTools/</a> で使えます。</p>
-  <div class="credit"><img src="img/si-logo.png" alt="スマートインプリメント"><span>避難所レイアウトツール 使い方マニュアル　Ver. 2.9.0<br>スマートインプリメント　Copyright © 2026 Smart Implement Naoyuki Shiba</span></div>
+  <div class="credit"><img src="img/si-logo.png" alt="スマートインプリメント"><span>避難所レイアウトツール 使い方マニュアル　Ver. 2.10.0<br>スマートインプリメント　Copyright © 2026 Smart Implement Naoyuki Shiba</span></div>
 </section>
 
 </main>
