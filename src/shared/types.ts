@@ -17,6 +17,12 @@ export type ZoneImage = {
   rotation: number; // -180 〜 180、1° 刻み
 };
 
+/** リサイズできる向き。 */
+export type ResizeAxis = 'both' | 'width' | 'height';
+
+/** 区画のリサイズの設定（不可・幅のみ・縦のみ・両方）。区画の設定画面の選択肢に対応する。 */
+export type ResizeMode = 'none' | ResizeAxis;
+
 /**
  * 区画タイプの定義。区画リストはこの配列で構成される。
  */
@@ -27,6 +33,11 @@ export type ZoneType = {
   height: number; // メートル単位
   color: string; // #RRGGBB
   resizable: boolean;
+  /**
+   * リサイズできる向き（v2.10.0）。resizable が true のときだけ使う。未定義は 'both'（後方互換）。
+   * 'width' は幅のみ、'height' は縦（高さ）のみ。通路など幅を固定したい区画に使う。
+   */
+  resizeAxis?: ResizeAxis;
   /** 配置・印刷時に区画表示名を表示するか。未定義は true として扱う（後方互換）。 */
   showName?: boolean;
   /** 区画名と区画表示名を同じにするか。未定義は true として扱う。false の場合は displayName を使用。 */
@@ -216,6 +227,17 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
     marginMeters: 0.2,
   },
 };
+
+/** 区画のリサイズの設定を返す。resizable が false なら 'none'、resizeAxis 未定義は 'both'。 */
+export const getResizeMode = (z: ZoneType | undefined): ResizeMode =>
+  z?.resizable ? (z.resizeAxis ?? 'both') : 'none';
+
+/**
+ * リサイズの設定を ZoneType の属性に直す。resizable も合わせて保存するので、
+ * resizeAxis を知らない古い版でも「リサイズ可能かどうか」は読める。
+ */
+export const resizeModeToAttrs = (mode: ResizeMode): Pick<ZoneType, 'resizable' | 'resizeAxis'> =>
+  mode === 'none' ? { resizable: false, resizeAxis: undefined } : { resizable: true, resizeAxis: mode };
 
 /** 区画の枠線設定を、未定義部分にデフォルトを補って返す。 */
 export const getZoneBorder = (z: ZoneType): { show: boolean; color: string; widthPx: number } => ({
